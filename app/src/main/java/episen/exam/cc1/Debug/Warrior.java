@@ -23,7 +23,7 @@ public class Warrior {
     }
 
     public boolean estVivant() {
-        return pointsDeVie >= 10;
+        return pointsDeVie > 0;
     }
 
     public boolean isEnraged() {
@@ -31,11 +31,20 @@ public class Warrior {
     }
 
     public void smash(Wizard cible) {
-      cible.recevoirDegats(attack);
+      if (isEnraged) {
+        cible.recevoirDegats(attack * 2);
+      } else {
+        cible.recevoirDegats(attack);
+      }
     }
 
     public void recevoirDegats(int degats) {
         // Les degats doivent faire baisser les points de vie, sans passer sous zero.
-        pointsDeVie = pointsDeVie + degats;
+        pointsDeVie = Math.max(0, pointsDeVie - degats);
+        // En dessous d'1/4 des PV de base, le guerrier devient enrage.
+        // (pointsDeVie * 4 < base) evite l'arrondi de la division entiere base / 4.
+        if (pointsDeVie * 4 < pointDeVieDeBase) {
+            isEnraged = true;
+        }
     }
 }

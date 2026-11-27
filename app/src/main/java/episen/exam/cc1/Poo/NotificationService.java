@@ -20,25 +20,34 @@ public class NotificationService {
 
   /** Cree le service avec ses deux canaux de base. */
   public static NotificationService creerParDefaut() {
-    // TODO: retourne un service avec EmailNotification et SmsNotification.
-    throw new UnsupportedOperationException("A completer");
+    return new NotificationService(List.of(new EmailNotification(), new SmsNotification()));
   }
 
   /** Retourne les noms des canaux dans leur ordre de creation. */
   public List<String> canauxDisponibles() {
-    // TODO: cree une liste des noms des canaux disponibles et la retourne.
-    throw new UnsupportedOperationException("A completer");
+    List<String> noms = new ArrayList<>();
+    for (CanalNotification canal : canaux) {
+      noms.add(canal.nom());
+    }
+    return noms;
   }
 
   /** Envoie le message avec le canal demande, sans tenir compte de la casse (majuscules). */
   public String envoyer(String nomCanal, Message message) {
-    // TODO: cherche le canal et appelle sa methode envoyer.
-    // Si le canal est inconnu, leve une IllegalArgumentException.
-    throw new UnsupportedOperationException("A completer");
+    for (CanalNotification canal : canaux) {
+      if (canal.nom().equalsIgnoreCase(nomCanal)) {
+        return canal.envoyer(message);
+      }
+    }
+    throw new IllegalArgumentException("Canal inconnu : " + nomCanal);
   }
 
   /** Envoie sur tout les canaux dans l'ordre, avec un tiret: "-" entre chaque message */
   public String broadcast(Message message) {
-    throw new UnsupportedOperationException("A completer");
+    List<String> envois = new ArrayList<>();
+    for (CanalNotification canal : canaux) {
+      envois.add(canal.envoyer(message));
+    }
+    return String.join("-", envois);
   }
 }

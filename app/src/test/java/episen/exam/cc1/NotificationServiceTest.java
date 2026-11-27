@@ -33,20 +33,19 @@ class NotificationServiceTest {
     }
 
 
-    //TODO: A décommenter quand vous avez un peu avancé !
-    // @Test
-    // void leServiceBroadcastPartout() {
-    //     NotificationService service = new NotificationService(
-    //       List.of(new SmsNotification(),
-    //       new EmailNotification())
-    //     );
+    @Test
+    void leServiceBroadcastPartout() {
+        NotificationService service = new NotificationService(
+          List.of(new SmsNotification(),
+          new EmailNotification())
+        );
 
-    //     Message message = new Message("lea@example.test", "Bonjour");
+        Message message = new Message("lea@example.test", "Bonjour");
 
-    //     String resultat = service.broadcast(message);
+        String resultat = service.broadcast(message);
 
-    //     assertThat(resultat).isEqualTo("SMS vers lea@example.test : Bonjour" + "-" + "EMAIL vers lea@example.test : Bonjour");
-    // }
+        assertThat(resultat).isEqualTo("SMS vers lea@example.test : Bonjour" + "-" + "EMAIL vers lea@example.test : Bonjour");
+    }
 
     @Test
     void leServiceRefuseUnCanalInconnu() {

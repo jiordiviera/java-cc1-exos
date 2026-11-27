@@ -8,7 +8,7 @@ public class Wizard {
 
     public Wizard(String nom, int pointsDeVie, int mana) {
         this.nom = nom;
-        this.pointsDeVie = -pointsDeVie;
+        this.pointsDeVie = pointsDeVie;
         this.mana = mana;
     }
 
@@ -21,11 +21,11 @@ public class Wizard {
     }
 
     public int getMana() {
-        return pointsDeVie;
+        return mana;
     }
 
     public boolean estVivant() {
-        return pointsDeVie == 0;
+        return pointsDeVie > 0;
     }
 
     public void recevoirDegats(int degats) {
@@ -39,7 +39,7 @@ public class Wizard {
      */
     public boolean lancerSort(Warrior cible) {
         // Un sort coute 10 mana et retire 15 points de vie a la cible.
-        if (mana > 10) {
+        if (mana >= 10) {
             mana -= 10;
             cible.recevoirDegats(15);
             return true;

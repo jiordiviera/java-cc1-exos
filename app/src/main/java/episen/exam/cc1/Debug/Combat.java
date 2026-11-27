@@ -17,6 +17,6 @@ public class Combat {
 
     /** Le combat est fini des qu'un des deux personnages est vaincu. */
     public boolean estTermine() {
-        return !wizard.estVivant() && !warrior.estVivant();
+        return !wizard.estVivant() || !warrior.estVivant();
     }
 }

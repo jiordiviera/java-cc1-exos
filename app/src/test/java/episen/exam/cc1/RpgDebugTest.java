@@ -42,15 +42,35 @@ class RpgDebugTest {
 
     @Test
     void unWarriorDoitDevenirEnrageQuandIlEstProcheDeLaMort() {
-        // TODO: Ecris ici un test unitaire
-        // Il doit vérifier qu'un Warrior, lorsque ses PV passent en dessous de 1/4 de ses PV de base
-        // Qu'il devient enragé
+        Warrior warrior = new Warrior("Conan", 40);
+        assertThat(warrior.isEnraged()).isFalse();
+
+        // 40 -> 10 PV : exactement 1/4, pas encore en dessous
+        warrior.recevoirDegats(30);
+        assertThat(warrior.getPointsDeVie()).isEqualTo(10);
+        assertThat(warrior.isEnraged()).isFalse();
+
+        // 10 -> 9 PV : en dessous de 1/4, il devient enrage
+        warrior.recevoirDegats(1);
+        assertThat(warrior.isEnraged()).isTrue();
     }
 
     @Test
     void unWarriorDoubleSesDegatsQuandIlEstEnrage() {
-        // TODO: Ecris ici un test unitaire
-        // Il doit vérifier qu'un Warrior enragé enleve deux fois plus de pv
-        // Qu'avec son attaque de base !
+        Warrior warrior = new Warrior("Conan", 40);
+        Wizard wizard = new Wizard("Merlin", 100, 0);
+
+        // Attaque de base : 5 degats
+        warrior.smash(wizard);
+        int degatsDeBase = 100 - wizard.getPointsDeVie();
+        assertThat(degatsDeBase).isEqualTo(5);
+
+        // On rend le warrior enrage (40 -> 5 PV)
+        warrior.recevoirDegats(35);
+        assertThat(warrior.isEnraged()).isTrue();
+
+        int pvAvant = wizard.getPointsDeVie();
+        warrior.smash(wizard);
+        assertThat(pvAvant - wizard.getPointsDeVie()).isEqualTo(2 * degatsDeBase);
     }
 }
